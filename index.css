@@ -1,0 +1,431 @@
+:root {
+    --primary-bg: #0f0c29;
+    --secondary-bg: #302b63;
+    --accent-color: #ffd700;
+    /* Gold */
+    --accent-glow: rgba(255, 215, 0, 0.5);
+    --text-color: #e0e0e0;
+    --card-bg: rgba(255, 255, 255, 0.1);
+    --input-bg: rgba(0, 0, 0, 0.3);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.2);
+    --font-heading: 'Cinzel', serif;
+    --font-body: 'Lato', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    background: linear-gradient(to bottom, var(--primary-bg), var(--secondary-bg), #24243e);
+    color: var(--text-color);
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+}
+
+/* Background Animation */
+.stars,
+.twinkling {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.stars {
+    background: #000 url('http://www.script-tutorials.com/demos/360/images/stars.png') repeat top center;
+    z-index: -2;
+}
+
+.twinkling {
+    background: transparent url('http://www.script-tutorials.com/demos/360/images/twinkling.png') repeat top center;
+    z-index: -1;
+    animation: move-twink-back 200s linear infinite;
+}
+
+@keyframes move-twink-back {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: -10000px 5000px;
+    }
+}
+
+.app-container {
+    width: 100%;
+    max-width: 900px;
+    /* Increased from 600px */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    margin-top: 20px;
+}
+
+header h1 {
+    font-family: var(--font-heading);
+    color: var(--accent-color);
+    font-size: 2.5rem;
+    text-shadow: 0 0 10px var(--accent-glow);
+}
+
+header p {
+    font-style: italic;
+    opacity: 0.8;
+}
+
+/* Sections */
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    /* For inner scrolling */
+    min-height: 0;
+    /* Important */
+}
+
+.hidden-section {
+    display: none !important;
+}
+
+/* Card Styles */
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: var(--glass-border);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+h2 {
+    font-family: var(--font-heading);
+    color: var(--accent-color);
+    margin-bottom: 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 10px;
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #ccc;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    background: var(--input-bg);
+    border: var(--glass-border);
+    border-radius: 8px;
+    color: #fff;
+    font-family: var(--font-body);
+    transition: all 0.3s ease;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 8px var(--accent-glow);
+}
+
+button.btn-primary {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(45deg, #1a2980, #26d0ce);
+    /* Dynamic blue */
+    background: linear-gradient(45deg, #FFD700, #FDB931);
+    /* Golden */
+    border: none;
+    border-radius: 8px;
+    color: #0f0c29;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px var(--accent-glow);
+}
+
+.active-section {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    /* Important */
+}
+
+/* Chat Styles */
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    /* Use fixed height relative to viewport to ensure internal scrolling */
+    flex: 1;
+    height: 100%;
+    min-height: 0;
+    /* Important for flex child scrolling */
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: var(--glass-border);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.chat-header {
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    border-bottom: var(--glass-border);
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    color: var(--accent-color);
+    cursor: pointer;
+    font-size: 1rem;
+    margin-right: 15px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.chat-messages {
+    flex-grow: 1;
+    height: 0;
+    /* Internal scrolling requirement */
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.message {
+    max-width: 85%;
+    padding: 12px 18px;
+    border-radius: 12px;
+    line-height: 1.5;
+    position: relative;
+    word-wrap: break-word;
+}
+
+.user-message {
+    align-self: flex-end;
+    background: rgba(38, 208, 206, 0.2);
+    border: 1px solid rgba(38, 208, 206, 0.4);
+    border-bottom-right-radius: 2px;
+}
+
+.bot-message {
+    align-self: flex-start;
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-bottom-left-radius: 2px;
+}
+
+.message strong {
+    color: var(--accent-color);
+}
+
+.chat-input-area {
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    gap: 10px;
+}
+
+#chat-input {
+    flex: 1;
+}
+
+#send-btn {
+    background: var(--accent-color);
+    color: #0f0c29;
+    border: none;
+    border-radius: 8px;
+    width: 50px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.2s;
+}
+
+#send-btn:hover {
+    background: #fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+/* Autocomplete Suggestions */
+.autocomplete-container {
+    position: relative;
+}
+
+.suggestions-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: rgba(15, 12, 41, 0.95);
+    border: 1px solid var(--accent-color);
+    border-radius: 0 0 8px 8px;
+    z-index: 1000;
+    max-height: 200px;
+    overflow-y: auto;
+    display: none;
+    /* Hidden by default */
+}
+
+.suggestion-item {
+    padding: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.suggestion-item:hover {
+    background: rgba(255, 215, 0, 0.2);
+    color: var(--accent-color);
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.8rem;
+    opacity: 0.5;
+}
+
+/* Markdown formatting in chat */
+.bot-message h1,
+.bot-message h2,
+.bot-message h3 {
+    font-family: var(--font-heading);
+    color: var(--accent-color);
+    margin-top: 15px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.bot-message p {
+    margin-bottom: 10px;
+}
+
+.bot-message ul,
+.bot-message ol {
+    margin-left: 25px;
+    margin-bottom: 10px;
+}
+
+.bot-message li {
+    margin-bottom: 5px;
+}
+
+.bot-message strong {
+    color: var(--accent-color);
+}
+
+.bot-message table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: 0.9em;
+}
+
+.bot-message th,
+.bot-message td {
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: left;
+}
+
+.bot-message th {
+    background-color: rgba(255, 215, 0, 0.1);
+    color: var(--accent-color);
+}
+
+/* Ensure marked tables are styled */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1em 0;
+}
+
+th,
+td {
+    padding: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+th {
+    background: rgba(255, 215, 0, 0.1);
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+blockquote {
+    border-left: 3px solid var(--accent-color);
+    margin: 0;
+    padding-left: 10px;
+    font-style: italic;
+    color: #ccc;
+}
+
+code {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-family: monospace;
+}

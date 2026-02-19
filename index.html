@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mystic Oracle - Vedic Horoscope Chatbot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Background Animation Elements -->
+        <div class="stars"></div>
+        <div class="twinkling"></div>
+
+        <header>
+            <h1><i class="fa-solid fa-star-of-david"></i> Mystic Oracle</h1>
+            <p>Unlock the secrets of your destiny with Vedic Astrology</p>
+        </header>
+
+        <main>
+            <!-- Input Section -->
+            <section id="input-section" class="active-section">
+                <div class="card">
+                    <h2>Enter Your Details</h2>
+                    <form id="horoscope-form">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" placeholder="Your Full Name" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="dob">Date of Birth</label>
+                                <input type="date" id="dob" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="tob">Time of Birth (Optional)</label>
+                                <input type="time" id="tob">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pob">Place of Birth</label>
+                            <div class="autocomplete-container">
+                                <input type="text" id="pob" placeholder="Start typing city..." autocomplete="off"
+                                    required>
+                                <div id="pob-suggestions" class="suggestions-list"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="question">Specific Question (Optional)</label>
+                            <textarea id="question" rows="3"
+                                placeholder="Ask about finances, career, relationships, etc. If left blank, we will provide a general reading."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary">Reveal My Destiny <i
+                                class="fa-solid fa-arrow-right"></i></button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Chat/Response Section -->
+            <section id="chat-section" class="hidden-section">
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <button id="back-btn" class="btn-icon"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                        <h3>Astrological Reading</h3>
+                    </div>
+
+                    <div id="chat-messages" class="chat-messages">
+                        <!-- Messages will be injected here -->
+                        <div class="message bot-message welcome-message">
+                            <i class="fa-solid fa-spinner fa-spin"></i> Aligning celestial bodies... please wait.
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <input type="text" id="chat-input" placeholder="Ask a follow-up question...">
+                        <button id="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Mystic Oracle. All rights reserved.</p>
+        </footer>
+    </div>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
